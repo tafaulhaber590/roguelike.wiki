@@ -15,7 +15,7 @@ Enemy encounters are randomly rolled whenever the player moves. They contain at 
 To progress from one level to the next, the player must defeat bosses. These bosses have unique abilities and enhanced stats, as well as flavor text and dialogue fitting their themes. 
 
 ## NPCs
-There are several enemies in the game, each with its own flavor text which is displayed when you fight it. There is also a merchant in each stage which you can buy food and weapons from (with a new one introduced in each stage).
+There are several enemies in the game, each with its own flavor text which is displayed when you fight it. There is also a merchant in each stage which you can buy food and weapons from (with a new weapon introduced in each stage).
 
 ## Items
 Items are picked up when the player defeats enemies or buys them from a merchant. They either increase health, or buff speed. There are three weapons the player can get, with one introduced in each stage. A shield to increase defense can be bought in stages 2 and 3.
