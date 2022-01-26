@@ -36,3 +36,9 @@ If the save data is found to be corrupted, a stack trace will be printed but the
 The level maps are generated using the recursive division method, which you can find a description of here: https://en.wikipedia.org/wiki/Maze_generation_algorithm#Recursive_division_method
 
 See README for how to test the generation program.
+
+# Program style
+
+To style the code we used a command line tool called Artistic Style: https://code.tools/man/1/astyle/
+
+We used its option for Stroustrup style because it fits most closely with what we were already doing.
