@@ -1,47 +1,54 @@
 # De Re Publica
-A 2D action/strategy game set in ancient Rome during the rule of dictator Cornelius Sulla
+A 2D action/strategy game set in ancient rome during the rule of dictator Marcus Sulla
 
-You must overthrow this merciless tyrant and return Rome to the republic which it should be!
+You must overthrow this merciless tyrant and return rome to the republic which it should be!
 
 # Game Design  
 
 ## Layout 
-There are three levels, each of which is a maze with different Chambers (see chamber docs), which are areas through which the player can navigate using the arrow keys (or WASD). Each level contains different enemies, increasing in difficulty and ability variety by level.
+There are three levels, each of which is a maze with different Chambers(see chamber docs), which are areas through which the player can navigate using the arrow keys(Or WASD). Each level contains different enemies, increasing in difficulty and ability variety by level. 
 
 ## Combat
-Enemy encounters are randomly rolled whenever the player moves. They contain at least 1 enemy. The player chooses between attacking, defending, and using an item from their inventory. The enemies either attack, damaging the player, or use an ability which affects the player's stats. The fights are not purely turn-based. Both the player and the enemies operate on their own timers. You can shorten the duration of your timer by drinking coffee. The Gladiator boss at the end of stage 2 can throw a net over you and slow down your timer. The enemies drop gold, bread, and coffee.
+Enemy encounters are randomly rolled whenever the player moves. They contain at least 1 enemy. The player chooses between attacking, defending, and using an item from their inventory. The enemies either attack, damaging the player , or use an ability which affects the player's stats
 
 ## Boss Fights
-In each level, the player must defeat a boss to progress to the next level. These bosses have unique abilities and enhanced stats, as well as flavor text and dialogue fitting their themes.
+To progress from one level to the next, the player must defeat bosses. These bosses have unique abilities and enhanced stats, as well as flavor text and dialogue fitting their themes. 
 
 ## NPCs
-There are several enemies in the game, each with its own flavor text which is displayed when you fight it. There is also a merchant in each stage which you can buy food and weapons from using the gold you get from enemies (with a new weapon introduced in each stage).
+There are various NPCs with whom the player can interact. Mostly, they generated flavor text as part of storytelling. Some give the player options to exchange gold(ingame currency) Technically, the player can ignore NPCs altogether, although this is inadvisable due to the difficulty of completing the game without doing so
 
 ## Items
-Items are picked up when the player defeats enemies or buys them from a merchant. They either increase health, or buff speed. There are three weapons the player can get, with one introduced in each stage. A shield to increase defense can be bought in stages 2 and 3. The player's inventory is capped at ten items.
-
-## Minimap
-In each level, a map is displayed at the bottom of the screen showing the player's location in the level, the location of the merchant, and the location of the boss.
+Items are picked up when the player defeats enemies or exchanges gold for them. They either increase health, or buff speed. 
 
 # Technical design
 
 ## Graphics
-The GUI that the player interacts with is updated live.
+The GUI that the player interacts with is updated live, and rendered based on the updated variables. We are using java's swing graphics package
 
-## Save files
-The save system uses a custom text serialization format to store data. Each class which can be stored in the save file implements an interface (DS.Storable), which allows the serialization process to be abstracted.
+## Controls
+The Game class takes a view which the player interacts with as a parameter. Input from the keyboard is processed according to mode. When the player is in a chamber, the arrow keys/wasd control their movement in 4 directions, with diagonal movement acheived by pressing 2 at the same time(ex : northeast = UP + RIGHT). The z key interacts whatever is adjacent to the player
+When in a menu(such as the start or pause menus) up and down control which option is selected, and z selects an option
+Control input is passed through a view, which adjusts the state stored in the instance of the class on which it is based
 
-The DS.java file is from an earlier draft of this game with some modifications: https://github.com/tafaulhaber590/deed
+## Procedural Generation
+The map for each level is procedurally generated on startup. The generation method we are using is the recursive maze division method, a demonstration of which can be seen here:
+https://en.wikipedia.org/wiki/Maze_generation_algorithm?scrlybrkr=8e2a4bde
+Each chamber is the same apart from the exits which it has, unless it contains a boss, merchant, or key. Enemy encounters apart from Boss Fights are randomly rolled; moving in any direction has a set chance to trigger an enemy encounter, which switches the view from the ChamberView to the BattleView. Inline documentation for these can be found in the code itself.
 
-If the save data is found to be corrupted, a stack trace will be printed but the program will continue and overwrite the file for save data when you save next.
+## Saving
+### Overview
+The game state at a given point, when the player selects the option to save in the pause menu, is serialized to a file. The precise details of said serialization are too complex and elaborate to precisely detail here, so the following is a summary.
+### Nodes
+We use Objects called Nodes to serialize data from the game
+Each of the custom objects in the Game is serialized as a ComplexNode subclass, which contains an ArrayList<Node>. The nodes within this list can themselves be complex or simple; an arbitrary and varying depth is required within a single ComplexNode subclass instance. For example, the serialization of a single Chamber, which contains a sprite : 
+The Chamber contains a Square[][](squares being the objects used to represent a single index within a Chamber : see Square.java, Chamber.java)
+Each square contains a boolean representing whether it is a wall, and an ArrayList<Sprite>. The ArrayList<Sprite> must be serialized as a complexNode containing several other complexNodes; each sprite itself contains a set of parameters which must be serialized. Therefore, the "Leaves" of the node tree are never at constant depth, necessitating the recursive typing seen here
+## Loading
+### Overview
 
-## Procedural generation
-The level maps are generated using the recursive division method, which you can find a description of here: https://en.wikipedia.org/wiki/Maze_generation_algorithm#Recursive_division_method
 
-See README for how to test the generation program.
 
-# Program style
 
-To style the code we used a command line tool called Artistic Style: https://code.tools/man/1/astyle/
 
-We used its option for Stroustrup style because it fits most closely with what we were already doing.
+
+ 
