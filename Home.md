@@ -6,7 +6,7 @@ You must overthrow this merciless tyrant and return Rome to the republic which i
 # Game Design
 
 ## Layout 
-There are three levels, each of which is a maze with different Chambers(see chamber docs), which are areas through which the player can navigate using the arrow keys(Or WASD). Each level contains different enemies, increasing in difficulty and ability variety by level. 
+There are three levels, each of which is a maze with different Chambers(see chamber docs), which are areas through which the player can navigate using the arrow keys (or WASD). Each level contains different enemies, increasing in difficulty and ability variety by level. 
 
 ## Combat
 Enemy encounters are randomly rolled whenever the player moves. They contain at least 1 enemy. The player chooses between attacking, defending, and using an item from their inventory. The enemies either attack, damaging the player, or use an ability which affects the player's stats.
