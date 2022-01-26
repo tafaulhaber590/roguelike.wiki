@@ -15,7 +15,8 @@ Enemy encounters are randomly rolled whenever the player moves. They contain at 
 To progress from one level to the next, the player must defeat bosses. These bosses have unique abilities and enhanced stats, as well as flavor text and dialogue fitting their themes. 
 
 ## NPCs
-There are various NPCs with whom the player can interact. Mostly, they generated flavor text as part of storytelling. Some give the player options to exchange gold(ingame currency) Technically, the player can ignore NPCs altogether, although this is inadvisable due to the difficulty of completing the game without doing so
+There are various NPCs with whom the player can interact. Some give the player options to exchange gold(ingame currency) Technically, the player can ignore NPCs altogether, although this is inadvisable due to the difficulty of completing the game without doing so
+
 
 ## Items
 Items are picked up when the player defeats enemies or exchanges gold for them. They either increase health, or buff speed. 
@@ -51,6 +52,12 @@ Different objects are loaded from different nodes, so if the constructor for tho
 
 ### Nodes
 Nodes are constructed from an output from a file. See DS.java for precise details and in-line documentation
+
+## Driver class
+The main method is contained in Game.java. It calls the run method of Game.java, which just runs render and update for whatever GameView it is currently displaying. The game class also contains the PlayerState (See PlayerState.java for in-line) because it should not change when views change, but rather should be updated based on action taken and received when such views are displayed
+
+
+ 
 
 
 
