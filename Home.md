@@ -15,11 +15,11 @@ Enemy encounters are randomly rolled whenever the player moves. They contain at 
 To progress from one level to the next, the player must defeat bosses. These bosses have unique abilities and enhanced stats, as well as flavor text and dialogue fitting their themes. 
 
 ## NPCs
-There are various NPCs with whom the player can interact. Some give the player options to exchange gold (in-game currency). Technically, the player can ignore NPCs altogether, although this is inadvisable due to the difficulty of completing the game without doing so
+The player can find a merchant NPC in each level, with each allowing the player to exchange gold for items, like weapons and food. Technically, the player can ignore NPCs altogether, although this is inadvisable due to the difficulty of completing the game without doing so
 
 
 ## Items
-Items are picked up when the player defeats enemies or exchanges gold for them. They either increase health, or buff speed. 
+Items are picked up when the player defeats enemies or exchanges gold for them. They either increase health, or buff speed. The player can also buy new weapons from merchants, getting a new one in each level. A shield can also be purchased from the merchants in levels two and three.
 
 # Technical design
 
@@ -28,13 +28,15 @@ The GUI that the player interacts with is updated live, and rendered based on th
 
 ## Controls
 The Game class takes a view which the player interacts with as a parameter. Input from the keyboard is processed according to mode. When the player is in a chamber, the arrow keys/WASD control their movement in 4 directions, with diagonal movement achieved by pressing 2 at the same time(ex : northeast = UP + RIGHT). The z key interacts whatever is adjacent to the player.
-When in a menu (such as the start or pause menus) up and down control which option is selected, and z selects an option.
+
+When in a menu (such as the start or pause menus), up and down control which option is selected, and z selects an option.
 Control input is passed through a view, which adjusts the state stored in the instance of the class on which it is based.
 
 ## Procedural Generation
 The map for each level is procedurally generated on startup. The generation method we are using is the recursive division method, a demonstration of which can be seen here:
 https://en.wikipedia.org/wiki/Maze_generation_algorithm#Recursive_division_method
-Each chamber is the same apart from the exits which it has, unless it contains a boss or a merchant. Enemy encounters apart from boss fights are randomly rolled; moving in any direction has a set chance to trigger an enemy encounter, which switches the view from the ChamberView to the BattleView. Inline documentation for these can be found in the code itself.
+
+Each chamber is the same apart from the exits which it has, unless it contains a boss or a merchant. Enemy encounters apart from boss fights are randomly rolled. Moving a full square in any direction has a set chance to trigger an enemy encounter, which switches the view from the ChamberView to the BattleView. Inline documentation for these can be found in the code itself.
 
 ## Saving
 ### Overview
