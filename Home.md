@@ -1,5 +1,5 @@
 # De Re Publica
-A 2D action/strategy game set in ancient rome during the rule of dictator Marcus Sulla
+A 2D action/strategy game set in ancient rome during the rule of dictator Sulla
 
 You must overthrow this merciless tyrant and return rome to the republic which it should be!
 
@@ -43,8 +43,14 @@ We use Objects called Nodes to serialize data from the game
 Each of the custom objects in the Game is serialized as a ComplexNode subclass, which contains an ArrayList<Node>. The nodes within this list can themselves be complex or simple; an arbitrary and varying depth is required within a single ComplexNode subclass instance. For example, the serialization of a single Chamber, which contains a sprite : 
 The Chamber contains a Square[][](squares being the objects used to represent a single index within a Chamber : see Square.java, Chamber.java)
 Each square contains a boolean representing whether it is a wall, and an ArrayList<Sprite>. The ArrayList<Sprite> must be serialized as a complexNode containing several other complexNodes; each sprite itself contains a set of parameters which must be serialized. Therefore, the "Leaves" of the node tree are never at constant depth, necessitating the recursive typing seen here
+
 ## Loading
 ### Overview
+Loading works essentially in the reverse of saving, as one would expect. Nodes are constructed from data in the way that they are serialized.
+Different objects are loaded from different nodes, so if the constructor for those objects receives a node which is not of the type which it is encoded as, it throws an exception
+
+### Nodes
+Nodes are constructed from an output from a file. See DS.java for precise details and in-line documentation
 
 
 
